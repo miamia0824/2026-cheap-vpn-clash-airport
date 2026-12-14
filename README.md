@@ -12,4 +12,4 @@
 
 12 月 7 日套餐截图显示，招牌五花肉 188 GB／月、月付 ¥19，和牛全家桶 500 GB／月、月付 ¥39。两档流量重置包分别标示 ¥19 和 ¥39。12 月 13 日确认每月购买日重置、续费价格与原套餐一致。完整账期和操作步骤见[产品指南的套餐区](https://github.com/miamia0824/kaorouyun-clash-guide#需要开通订阅时)。
 
-准备开通的读者可先[注册烤肉云领取 1 GB 试用](https://kaoji.kaorouyun.com/?aff=GitHub#/register)，用常用设备和目标做一次验证。若通过此入口购买，我可能获得返佣。
+准备开通的读者可先[注册烤肉云领取 1 GB 试用](https://kaoji.kaorouyun.com/?aff=GitHub#/register)，用常用设备和目标做一次验证。
