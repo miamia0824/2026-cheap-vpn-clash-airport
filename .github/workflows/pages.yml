@@ -1,0 +1,52 @@
+name: Deploy Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Build guide from README
+        env:
+          PAGES_BASE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          python3 -m pip install Markdown==3.8.2
+          python3 pages.py build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Compare with last live deployment
+        continue-on-error: true
+        env:
+          PAGES_BASE: ${{ steps.pages.outputs.base_url }}
+        run: python3 pages.py before
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify live site and notify IndexNow
+        if: success() && steps.deployment.outcome == 'success'
+        continue-on-error: true
+        env:
+          PAGES_BASE: ${{ steps.pages.outputs.base_url }}
+        run: python3 pages.py notify
